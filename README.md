@@ -19,19 +19,39 @@ This tree does not connect to a Snowflake account. Cortex Agents, Cortex Search,
 ## Architecture
 
 ```mermaid
-flowchart LR
-  userNode[Analyst]
-  appNode[Local API]
-  agentNode[Local agent]
-  sqlNode[Verified query]
-  searchNode[Lexical policy search]
-  mlNode[Local risk scorer]
-  humanNode[Human approver]
-  userNode --> appNode --> agentNode
+---
+config:
+  look: handDrawn
+  theme: neutral
+---
+flowchart TB
+  analystNode[Analyst]
+  approverNode[Human approver]
+  apiNode[FastAPI port 8771]
+
+  subgraph localBand[LOCAL measured]
+    agentNode[Governed local agent]
+    sqlNode[Verified claims query]
+    searchNode[Lexical policy search]
+    riskNode[Local risk scorer]
+    storeNode[SQLite cases]
+  end
+
+  subgraph snowBand[SNOWFLAKE not-run]
+    cortexNode[Cortex Agents]
+    searchSvc[Cortex Search]
+    analystSvc[Cortex Analyst]
+    evalNode[EXECUTE_AI_EVALUATION]
+  end
+
+  analystNode --> apiNode --> agentNode
+  approverNode --> apiNode
   agentNode --> sqlNode
   agentNode --> searchNode
-  agentNode --> mlNode
-  agentNode --> humanNode
+  agentNode --> riskNode
+  agentNode --> storeNode
+  storeNode -->|pending_approval| approverNode
+  snowBand -.->|simulated_not_cortex| agentNode
 ```
 
 ## Quick start
