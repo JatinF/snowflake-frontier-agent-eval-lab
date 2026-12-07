@@ -1,0 +1,45 @@
+[project]
+name = "snowflake-frontier-agent-eval-lab"
+version = "0.1.0"
+description = "Synthetic Snowflake Cortex agent evaluation lab. Local stand-in. Native Cortex is not-run."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Jatinder Singh" }]
+dependencies = [
+  "fastapi>=0.115",
+  "httpx>=0.27",
+  "pydantic>=2",
+  "uvicorn>=0.32",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13"]
+app = ["streamlit>=1.40"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+frontier_lab = ["data/**/*.json", "py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["frontier_lab"]
+ignore_missing_imports = true
+allow_untyped_defs = true
+allow_incomplete_defs = true
+disable_error_code = ["type-arg", "no-any-return", "no-untyped-def"]

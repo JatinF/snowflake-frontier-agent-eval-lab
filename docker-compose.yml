@@ -1,0 +1,6 @@
+# Not run. Docker is not installed on the workstation.
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8771:8771"

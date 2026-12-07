@@ -1,0 +1,11 @@
+# Unexecuted Cortex Agent evaluation YAML. Native eval does not support MCP tools.
+# Docs: https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-evaluations
+version: 3
+kind: cortex_agent
+run_name: not-run
+metrics:
+  - answer_correctness
+  - tool_selection_accuracy
+  - tool_execution_accuracy
+  - logical_consistency
+note: Pin metric version explicitly. v1 judge claude-4-sonnet reached end-of-life on 2026-10-14.

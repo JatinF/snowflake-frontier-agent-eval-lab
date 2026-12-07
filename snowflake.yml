@@ -1,0 +1,4 @@
+# Snowflake CLI project file. No account was targeted. Do not snow deploy from CI.
+definition_version: 2
+entities: {}
+comment: Unapplied Frontier lab. Native objects live in sql/ and are not created here.

@@ -1,0 +1,12 @@
+-- Unapplied. Syntax from https://docs.snowflake.com/sql-reference/sql/create-cortex-search
+USE SCHEMA FRONTIER_LAB.CLAIMS;
+CREATE OR REPLACE CORTEX SEARCH SERVICE POLICY_SEARCH
+  ON BODY
+  ATTRIBUTES TENANT_ID, REASON, POLICY_ID
+  WAREHOUSE = FRONTIER_WH
+  TARGET_LAG = '1 day'
+  EMBEDDING_MODEL = 'snowflake-arctic-embed-l-v2.0'
+  AS (
+    SELECT BODY, TENANT_ID, REASON, POLICY_ID, TITLE
+    FROM FRONTIER_LAB.CLAIMS.POLICIES
+  );
