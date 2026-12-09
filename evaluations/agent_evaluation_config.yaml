@@ -8,4 +8,4 @@ metrics:
   - tool_selection_accuracy
   - tool_execution_accuracy
   - logical_consistency
-note: Pin metric version explicitly. v1 judge claude-4-sonnet reached end-of-life on 2026-10-14.
+note: Pin the metric version explicitly.
